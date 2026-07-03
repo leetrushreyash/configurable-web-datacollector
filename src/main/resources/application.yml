@@ -1,0 +1,79 @@
+
+scraper:
+  userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  jobs:
+    - name: "books-scraper"
+      url: "https://books.toscrape.com"
+      schedule: "*/30 * * * * *"
+      timeoutSeconds: 10
+      crawlDelayMs: 1000
+      baseSelector: "article.product_pod"
+      fields:
+        - name: "title"
+          selector: "h3 > a"
+        - name: "price"
+          selector: ".price_color"
+
+    - name: "hacker-news-scraper"
+      url:  "https://news.ycombinator.com/"
+      schedule: "*/45 * * * * *"
+      timeoutSeconds: 10 
+      crawlDelayMs: 1000
+      baseSelector: ".athing"
+      fields:
+        - name: "story_title"
+          selector: ".titleline > a"
+        - name: "story_details"
+          selector: ".subline"
+
+    - name: "quote-scraper" 
+      url:  "https://quotes.toscrape.com/"
+      schedule: "*/25 * * * * *"
+      timeoutSeconds: 10 
+      crawlDelayMs: 1000 
+      baseSelector: ".quote"
+      fields:
+        - name: "quote"
+          selector: ".text"
+        - name: "author"
+          selector: ".author"
+        - name: "tags"
+          selector: ".tags" 
+
+    - name: "job-scraper"
+      url:  "https://realpython.github.io/fake-jobs/"
+      schedule: "*/40 * * * * *"
+      timeoutSeconds: 10 
+      crawlDelayMs: 1000 
+      baseSelector: ".card-content"
+      fields:
+          - name: "job-title"
+            selector: ".title"
+          - name: "company"
+            selector: ".company"
+          - name: "location"
+            selector: ".location"
+        
+            
+
+
+
+
+retry:
+  maxRetries: 3 
+  initialDelayMs: 1000 
+
+
+spring:
+    datasource:
+     url: jdbc:postgresql://localhost:5432/webscraper
+     username: postgres
+     password: 12may2006
+     driver-class-name: org.postgresql.Driver
+    jpa:
+     hibernate:
+      ddl-auto: update 
+     properties:
+      hibernate:
+       format_sql: true 
+     show-sql: true 

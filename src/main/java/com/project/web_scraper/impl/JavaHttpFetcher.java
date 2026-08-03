@@ -35,17 +35,18 @@ public class JavaHttpFetcher implements HttpFetcher {
                 .GET()
                 .build();
 
-        HttpResponse<java.io.InputStream> response = httpClient.send(request, HttpResponse.BodyHandlers.ofInputStream());
+        HttpResponse<java.io.InputStream> response = httpClient.send(request,
+                HttpResponse.BodyHandlers.ofInputStream());
         long endTime = System.currentTimeMillis();
         int statusCode = response.statusCode();
-        
+
         // Handle GZIP decompression if the server compressed the response
         String encoding = response.headers().firstValue("Content-Encoding").orElse("");
         java.io.InputStream inputStream = response.body();
         if ("gzip".equalsIgnoreCase(encoding)) {
             inputStream = new java.util.zip.GZIPInputStream(inputStream);
         }
-        
+
         String body = new String(inputStream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
         @SuppressWarnings("null")
         Map<String, String> headers = response.headers().map()

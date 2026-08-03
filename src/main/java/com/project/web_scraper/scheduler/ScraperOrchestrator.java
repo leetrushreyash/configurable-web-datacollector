@@ -82,7 +82,7 @@ public class ScraperOrchestrator implements SchedulingConfigurer {
                     normalizedFields.put(field.field(), dataNormalizer.normalize(field.value()));
                 }
 
-                String contentHash = String.valueOf(normalizedFields.hashCode());
+                String contentHash = com.project.web_scraper.core.HashUtil.generateSha256(normalizedFields.toString());
 
                 if (storageService.exists(contentHash)) {
                     duplicated++;
